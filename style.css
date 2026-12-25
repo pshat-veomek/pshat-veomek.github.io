@@ -914,12 +914,7 @@ span.ix-row a.ix-n:hover { text-decoration: underline; }
 .escape-ad img { display: block; width: 100%; height: auto; }
 .escape-ad:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(40,25,10,.36); }
 .escape-group { scroll-margin-top: 150px; border-radius: 12px; }
-.escape-thumb { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 10px; margin: 6px 0 12px; box-shadow: 0 6px 18px rgba(40,25,10,.18); }
 .escape-group:target { animation: escflash 2.4s ease-out 1; }
 @keyframes escflash { 0%,30% { background: #fbefd9; box-shadow: 0 0 0 10px #fbefd9, 0 0 0 12px var(--gold); } 100% { background: transparent; box-shadow: 0 0 0 10px transparent, 0 0 0 12px transparent; } }
-.escape-group .opts { grid-template-columns: 1fr; }
-@media (min-width: 760px) {
-  .escape-group { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 4px 22px; align-items: center; }
-  .escape-group .group-t { grid-column: 1 / -1; }
-  .escape-group .escape-thumb { margin: 0; }
-}
+.escape-sec { margin-top: 40px; padding-bottom: 20px; }
+.escape-sec .escape-ad { margin-top: 14px; }
