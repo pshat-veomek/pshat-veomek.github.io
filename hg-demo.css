@@ -35,7 +35,7 @@
 .hide-h .t-h,.hide-l .t-l,.hide-p .t-p{opacity:.3}
 .pdf-dlg{border:0;border-radius:14px;padding:20px 24px;font-family:var(--font-ui);direction:rtl;min-width:280px}
 .pdf-dlg label{display:block;margin:6px 0}.pdf-dlg .small{font-size:13px;color:#7a6e5a}.dl-act{display:flex;gap:8px;margin-top:12px}
-@media (max-width:600px){.hu{padding:16px 12px 6px}.hu-text{padding:14px;font-size:1.25em}.pdf-btn{margin-inline-start:0}}
+@media (max-width:600px){.hu{padding:16px 12px 6px}.hu-text{padding:12px;font-size:1.12em}.pdf-btn{margin-inline-start:0}}
 @media print{
  @page{size:A4;margin:16mm 14mm}
  body{background:#fff!important}
@@ -50,4 +50,25 @@
  .phide-p .l-p,.phide-h .l-h,.phide-l .l-l{display:none!important}
  .hn button{color:#000;text-decoration:none}
  .pnotes{display:block;font-size:8.5pt;color:#333;border-top:1px solid #ccc;padding-top:3pt;margin:4pt 0 0;column-count:2}
+}
+.hl-card{display:block;text-decoration:none;color:inherit;transition:background .2s}
+.hl-card:hover{background:#f1e7f5}
+.hl-card .lk{display:block;color:var(--cl)}
+.hl-tease{display:block;color:#5d5248}
+.hl-go{display:inline-block;margin-top:4px;font-family:var(--font-ui);font-weight:800;font-size:14px;color:var(--cl)}
+.hl-sec{margin-top:44px;padding-top:10px;border-top:3px double var(--cl)}
+.hl-sec-h{color:var(--cl);font-size:24px}
+.hl-full{background:#fbf7fc;border:1px solid #e6d6ec;border-radius:12px;padding:16px 20px;margin:14px 0;scroll-margin-top:70px;line-height:1.75}
+.hl-full h3{margin:0 0 4px;color:var(--cl)}
+.hl-ref{font-family:var(--font-ui);font-size:13.5px;color:#7a6e5a;margin:0 0 8px}
+.hl-back{font-family:var(--font-ui);font-weight:700;font-size:14px}
+.hl-full:target{animation:hlflash 2s ease-out}
+@keyframes hlflash{0%,30%{box-shadow:0 0 0 4px var(--cl)}100%{box-shadow:none}}
+.hide-l .hl-sec{display:none}
+@media print{
+ .l-l.hl-card{display:none!important}
+ .hl-sec{break-before:page;border-top:0}
+ .hl-full{background:none;border:0;padding:0}
+ .hl-back,.hl-ref a{display:none}
+ .phide-l .hl-sec{display:none!important}
 }
