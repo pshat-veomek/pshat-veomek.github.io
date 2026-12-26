@@ -76,3 +76,6 @@
 body.printing .hl-card{display:none!important}
 @media print{a.hl-card,.hl-card,.l-l.hl-card{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}}
 .layer p,.hl-full p{font-family:"Frank Ruhl Libre","David Libre","Times New Roman",serif;font-size:1.4rem;line-height:1.95}
+.tags-below{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:-6px 0 18px}
+.tags-below .lt{font-size:14px;padding:3px 12px}
+@media print{.tags-below{display:none}}
