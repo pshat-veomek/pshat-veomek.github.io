@@ -94,3 +94,14 @@ body.printing .hl-card{display:none!important}
 .hl-full .hl-ref{font-size:14px}
 @media print{.hn-secs{display:none}.hu-intro{break-inside:avoid;background:none;border:1px solid #ccc}}
 .hu-text .hl.flow{text-align:justify;text-align-last:right;margin-bottom:.35em}
+.srcs{margin:10px 0 2px;font-size:14px;color:#6b5a45}
+.srcs summary{cursor:pointer;font-weight:700;font-size:13.5px;color:inherit;list-style:none}
+.srcs summary::before{content:"▸ "}.srcs[open] summary::before{content:"▾ "}
+.srcs ol{margin:6px 0 0;padding-inline-start:38px;font-family:Assistant,"Segoe UI",Arial,sans-serif;line-height:1.6}
+.srcs li::marker{color:#8a6a3a;font-weight:700}
+.l-p .srcs,.l-h .srcs{border-top:1px dashed rgba(0,0,0,.15);padding-top:8px}
+@media print{.srcs{font-size:8.5pt}.srcs summary{display:none}.srcs ol{columns:2}}
+.pv-h{font-size:1.6em;margin:8px 0 10px}.pv-p{font-size:1.08em;line-height:1.8;max-width:820px}.pv-p.small{font-size:.95em;color:#6b5a45}
+.pv-list{display:grid;gap:12px;margin:22px 0}
+.pv-card{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:14px;background:#fffdf8;border:1px solid rgba(138,90,28,.25);box-shadow:0 2px 8px rgba(0,0,0,.05);text-decoration:none;color:inherit}
+.pv-card b{font-size:1.15em;color:#8a5a1c}.pv-card span{color:#555}.pv-card:hover{border-color:#8a5a1c}
