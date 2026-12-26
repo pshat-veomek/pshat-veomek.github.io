@@ -918,3 +918,20 @@ span.ix-row a.ix-n:hover { text-decoration: underline; }
 @keyframes escflash { 0%,30% { background: #fbefd9; box-shadow: 0 0 0 10px #fbefd9, 0 0 0 12px var(--gold); } 100% { background: transparent; box-shadow: 0 0 0 10px transparent, 0 0 0 12px transparent; } }
 .escape-sec { margin-top: 40px; padding-bottom: 20px; }
 .escape-sec .escape-ad { margin-top: 14px; }
+/* "New" popup */
+.npop { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(15,12,8,.55); opacity: 0; transition: opacity .3s; }
+.npop.on { opacity: 1; }
+.npop-card { position: relative; width: min(440px, 100%); background: var(--sheet, #fffaf1); border-radius: 16px; padding: 22px 20px 16px; text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4); transform: translateY(14px) scale(.97); transition: transform .35s, width .35s; font-family: var(--font-ui); }
+.npop.on .npop-card { transform: none; }
+.npop-card.open { width: min(760px, 100%); }
+.npop-x { position: absolute; top: 8px; left: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; font-size: 28px; line-height: 1; color: #6b6152; cursor: pointer; }
+.npop-x:hover { background: #0000000d; }
+.npop-tag { position: absolute; top: -14px; right: 18px; background: #c0392b; color: #fff; font-weight: 800; font-size: 15px; padding: 4px 14px 5px; border-radius: 99px; box-shadow: 0 4px 12px rgba(192,57,43,.4); transform: rotate(-4deg); }
+.npop-h { font-family: var(--font-display, inherit); font-size: 24px; margin: 4px 0 12px; color: var(--fg); }
+.npop-img { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; overflow: hidden; }
+.npop-img img { display: block; width: 100%; height: 210px; object-fit: cover; object-position: center 35%; transition: height .4s; }
+.npop-card.open .npop-img img { height: auto; }
+.npop-hint { margin: 10px 0 6px; font-size: 14px; color: var(--accent, #8a5a1c); font-weight: 700; }
+.npop-never { display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; color: #6b6152; cursor: pointer; }
+@media (max-width: 600px) { .npop-img img { height: 150px; } }

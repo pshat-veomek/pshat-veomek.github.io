@@ -478,3 +478,45 @@ function heNorm(s, wantMap) {
     help.hidden = !help.hidden;
   });
 })();
+
+/* ---- "New" popup: escape room ad (25.12.2026) ---- */
+(function () {
+  var KEY = 'escape-pop-never', SKEY = 'escape-pop-seen';
+  var page = location.pathname.split('/').pop() || 'index.html';
+  if (page === 'order.html') return;
+  try { if (localStorage.getItem(KEY) || sessionStorage.getItem(SKEY)) return; } catch (e) {}
+  function build() {
+    var w = document.createElement('div');
+    w.className = 'npop';
+    w.innerHTML =
+      '<div class="npop-card" role="dialog" aria-modal="true" aria-labelledby="npop-t">' +
+      '<button type="button" class="npop-x" aria-label="סגירה">×</button>' +
+      '<span class="npop-tag">חדש!</span>' +
+      '<h2 id="npop-t" class="npop-h">חדר בריחה · עולם התנ"ך</h2>' +
+      '<button type="button" class="npop-img" aria-label="הצגת המודעה המלאה"><img src="img/escape-ad.webp" alt="עולם התנ&quot;ך – חדר בריחה עם 36 כתבי חידה על דמויות, מקומות, צמחים ובעלי חיים מכל מרחבי התנ&quot;ך" width="1600" height="1042"></button>' +
+      '<p class="npop-hint">לחצו על התמונה להצגת המודעה המלאה</p>' +
+      '<label class="npop-never"><input type="checkbox"> אל תציג לי שוב</label>' +
+      '</div>';
+    document.body.appendChild(w);
+    var card = w.querySelector('.npop-card'), imgBtn = w.querySelector('.npop-img'), hint = w.querySelector('.npop-hint');
+    var never = w.querySelector('.npop-never input');
+    function remember() {
+      try { sessionStorage.setItem(SKEY, '1'); if (never.checked) localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+    function close() { remember(); w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); document.removeEventListener('keydown', onKey); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    imgBtn.addEventListener('click', function () {
+      if (!card.classList.contains('open')) {
+        card.classList.add('open');
+        imgBtn.setAttribute('aria-label', 'לעמוד הרכישה');
+        hint.textContent = 'לחצו שוב למעבר לעמוד הרכישה';
+      } else { remember(); location.href = 'order.html#escape-room'; }
+    });
+    never.addEventListener('change', remember);
+    w.querySelector('.npop-x').addEventListener('click', close);
+    w.addEventListener('click', function (e) { if (e.target === w) close(); });
+    document.addEventListener('keydown', onKey);
+    requestAnimationFrame(function () { w.classList.add('on'); w.querySelector('.npop-x').focus({ preventScroll: true }); });
+  }
+  setTimeout(build, 1500);
+})();
