@@ -79,3 +79,17 @@ body.printing .hl-card{display:none!important}
 .tags-below{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:-6px 0 18px}
 .tags-below .lt{font-size:14px;padding:3px 12px}
 @media print{.tags-below{display:none}}
+/* full haggada (new) */
+.hn-secs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.hn-secs a{font-size:14px;padding:5px 12px;border-radius:999px;background:#f1ebe0;color:#5a4a33;text-decoration:none}
+.hn-secs a[aria-current]{background:#8a5a1c;color:#fff}
+.hu-intro{font-family:"Frank Ruhl Libre","David Libre",serif;font-style:italic;font-size:1.2rem;line-height:1.85;color:#3f3424;background:linear-gradient(90deg,#fffaf0,#fbf3e3);border:1px solid #ead9b8;border-radius:14px;padding:14px 18px;margin:0 0 16px}
+.hu-intro .si{font-style:normal;font-weight:900;font-size:1.6em;color:#8a5a1c;margin-left:8px;font-family:"Karantina","Frank Ruhl Libre",serif}
+.hu-text .ins{display:block;font-family:Assistant,Arial,sans-serif;font-size:.62em;line-height:1.7;color:#6d604c;margin:.5em 0 .35em}
+.hu-text .ins:first-child{margin-top:0}
+.hu-text .hl.small{font-size:.8em;color:#6d604c}
+.hu-text.only-ins{padding-block:12px}
+.hu-text.only-ins .ins{font-size:.7em;margin:0}
+.layer .p-h{font-family:"Frank Ruhl Libre",serif;font-size:1.3rem;color:var(--cp);margin:1em 0 .3em}
+.hl-full .hl-ref{font-size:14px}
+@media print{.hn-secs{display:none}.hu-intro{break-inside:avoid;background:none;border:1px solid #ccc}}
