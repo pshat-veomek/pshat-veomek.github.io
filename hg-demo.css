@@ -93,3 +93,4 @@ body.printing .hl-card{display:none!important}
 .layer .p-h{font-family:"Frank Ruhl Libre",serif;font-size:1.3rem;color:var(--cp);margin:1em 0 .3em}
 .hl-full .hl-ref{font-size:14px}
 @media print{.hn-secs{display:none}.hu-intro{break-inside:avoid;background:none;border:1px solid #ccc}}
+.hu-text .hl.flow{text-align:justify;text-align-last:right;margin-bottom:.35em}
