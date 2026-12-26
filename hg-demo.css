@@ -72,3 +72,11 @@
  .hl-back,.hl-ref a{display:none}
  .phide-l .hl-sec{display:none!important}
 }
+@media (min-width:900px){
+ .hgv.sheet{max-width:1180px}
+ .hg-wrap{max-width:1080px}
+ .layer{font-size:1.14em;line-height:1.85;padding:16px 22px}
+ .layer .lk,.layer summary{font-size:15.5px}
+ .hu-text{font-size:1.6em}
+}
+@media print{.layer{font-size:10pt!important;padding:0!important}.hu-text{font-size:15pt!important}}
