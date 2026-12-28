@@ -105,3 +105,9 @@ body.printing .hl-card{display:none!important}
 .pv-list{display:grid;gap:12px;margin:22px 0}
 .pv-card{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:14px;background:#fffdf8;border:1px solid rgba(138,90,28,.25);box-shadow:0 2px 8px rgba(0,0,0,.05);text-decoration:none;color:inherit}
 .pv-card b{font-size:1.15em;color:#8a5a1c}.pv-card span{color:#555}.pv-card:hover{border-color:#8a5a1c}
+.hn-grp{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;background:#f1ebe0;color:#5a4a33;border:0;cursor:pointer}
+.hn-grp[aria-current]{background:#8a5a1c;color:#fff}
+.hn-sub{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px;padding:10px 12px;border-radius:14px;background:#faf5ec;border:1px solid rgba(138,90,28,.2)}
+.hn-sub[hidden]{display:none}
+.hn-sub a{font-size:13.5px;padding:4px 11px;border-radius:999px;background:#fff;color:#5a4a33;text-decoration:none;border:1px solid rgba(138,90,28,.2)}
+.hn-sub a[aria-current]{background:#8a5a1c;color:#fff;border-color:#8a5a1c}
