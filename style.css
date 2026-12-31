@@ -929,9 +929,22 @@ span.ix-row a.ix-n:hover { text-decoration: underline; }
 .npop-x:hover { background: #0000000d; }
 .npop-tag { position: absolute; top: -14px; right: 18px; background: #c0392b; color: #fff; font-weight: 800; font-size: 15px; padding: 4px 14px 5px; border-radius: 99px; box-shadow: 0 4px 12px rgba(192,57,43,.4); transform: rotate(-4deg); }
 .npop-h { font-family: var(--font-display, inherit); font-size: 24px; margin: 4px 0 12px; color: var(--fg); }
-.npop-img { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; overflow: hidden; }
-.npop-img img { display: block; width: 100%; height: 210px; object-fit: cover; object-position: center 35%; transition: height .4s; }
-.npop-card.open .npop-img img { height: auto; }
+.npop-ads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.npop-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; overflow: hidden; }
+.npop-img img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: center 35%; }
+.npop-img img { transform: scale(1.5); transform-origin: center top; }
+.npop-map img { object-position: 1% center; transform: scale(1.3); transform-origin: center; }
+.npop-card.open .npop-img img { transform: none; }
+.npop-card.open .npop-map img { object-position: center 22%; }
+.npop-name { position: absolute; inset: auto 0 0; padding: 26px 6px 8px; background: linear-gradient(transparent, rgba(20,10,4,.88)); color: #ffe2a0; font-family: var(--font-ui); font-weight: 800; font-size: 16px; line-height: 1.2; }
+.npop-card.open { max-height: calc(100vh - 40px); overflow-y: auto; }
+.npop-card.open .npop-tag { top: 8px; }
+.npop-card.open .npop-img { grid-column: 1 / -1; }
+.npop-img.full img { height: auto; }
+.npop-img.full .npop-name, .npop-card.open .npop-map .npop-name { display: none; }
+.npop-card.open .npop-img:not(.full) img { height: 100px; }
+.npop-buy { display: block; margin: 4px 0 12px; padding: 11px 16px; border-radius: 10px; background: linear-gradient(#e9c36a, #c9962f); color: #2a1a06; font-weight: 800; font-size: 18px; text-decoration: none; }
+.npop-buy:hover { filter: brightness(1.06); }
 .npop-hint { margin: 10px 0 6px; font-size: 14px; color: var(--accent, #8a5a1c); font-weight: 700; }
 .npop-never { display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; color: #6b6152; cursor: pointer; }
-@media (max-width: 600px) { .npop-img img { height: 150px; } }
+@media (max-width: 600px) { .npop-img img { height: 150px; } .npop-map img { object-position: 0% center; } .npop-h { font-size: 21px; padding: 0 22px; } .npop-name { font-size: 14.5px; } }

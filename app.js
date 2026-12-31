@@ -479,9 +479,9 @@ function heNorm(s, wantMap) {
   });
 })();
 
-/* ---- "New" popup: escape room ad (25.12.2026) ---- */
+/* ---- "New" popup: the two escape room ads (25.12.2026, second ad 31.12.2026) ---- */
 (function () {
-  var KEY = 'escape-pop-never', SKEY = 'escape-pop-seen';
+  var KEY = 'escape-pop-never', SKEY = 'escape-pop-seen-2', BUY = 'order.html#escape-room';
   var page = location.pathname.split('/').pop() || 'index.html';
   if (page === 'order.html') return;
   try { if (localStorage.getItem(KEY) || sessionStorage.getItem(SKEY)) return; } catch (e) {}
@@ -492,26 +492,35 @@ function heNorm(s, wantMap) {
       '<div class="npop-card" role="dialog" aria-modal="true" aria-labelledby="npop-t">' +
       '<button type="button" class="npop-x" aria-label="סגירה">×</button>' +
       '<span class="npop-tag">חדש!</span>' +
-      '<h2 id="npop-t" class="npop-h">חדר בריחה · עולם התנ"ך</h2>' +
-      '<button type="button" class="npop-img" aria-label="הצגת המודעה המלאה"><img src="img/escape-ad.webp" alt="עולם התנ&quot;ך – חדר בריחה עם 36 כתבי חידה על דמויות, מקומות, צמחים ובעלי חיים מכל מרחבי התנ&quot;ך" width="1600" height="1042"></button>' +
-      '<p class="npop-hint">לחצו על התמונה להצגת המודעה המלאה</p>' +
+      '<h2 id="npop-t" class="npop-h">משחקים דיגיטליים בעקבות התנ"ך</h2>' +
+      '<div class="npop-ads">' +
+      '<button type="button" class="npop-img" aria-label="עולם התנ&quot;ך – הצגת המודעה המלאה"><img src="img/escape-ad.webp" alt="" width="1600" height="1042"><span class="npop-name">עולם התנ"ך</span></button>' +
+      '<button type="button" class="npop-img npop-map" aria-label="מסע בארץ החידות – הצגת המודעה המלאה"><img src="img/escape-ad-2.webp" alt="" width="1600" height="800"><span class="npop-name">מסע בארץ החידות</span></button>' +
+      '</div>' +
+      '<p class="npop-hint">לחצו על תמונה להצגת המודעה המלאה</p>' +
+      '<a class="npop-buy" href="' + BUY + '">היכנסו לרכישה</a>' +
       '<label class="npop-never"><input type="checkbox"> אל תציג לי שוב</label>' +
       '</div>';
     document.body.appendChild(w);
-    var card = w.querySelector('.npop-card'), imgBtn = w.querySelector('.npop-img'), hint = w.querySelector('.npop-hint');
+    var card = w.querySelector('.npop-card'), imgs = w.querySelectorAll('.npop-img'), hint = w.querySelector('.npop-hint');
     var never = w.querySelector('.npop-never input');
     function remember() {
       try { sessionStorage.setItem(SKEY, '1'); if (never.checked) localStorage.setItem(KEY, '1'); } catch (e) {}
     }
     function close() { remember(); w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); document.removeEventListener('keydown', onKey); }
     function onKey(e) { if (e.key === 'Escape') close(); }
-    imgBtn.addEventListener('click', function () {
-      if (!card.classList.contains('open')) {
+    imgs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.classList.contains('full')) { remember(); location.href = BUY; return; }
         card.classList.add('open');
-        imgBtn.setAttribute('aria-label', 'לעמוד הרכישה');
-        hint.textContent = 'לחצו שוב למעבר לעמוד הרכישה';
-      } else { remember(); location.href = 'order.html#escape-room'; }
+        imgs.forEach(function (x) {   // one full ad at a time
+          x.classList.toggle('full', x === b);
+          x.setAttribute('aria-label', x.querySelector('.npop-name').textContent + (x === b ? ' – לעמוד הרכישה' : ' – הצגת המודעה המלאה'));
+        });
+        hint.textContent = 'לחצו שוב על המודעה למעבר לעמוד הרכישה';
+      });
     });
+    w.querySelector('.npop-buy').addEventListener('click', remember);
     never.addEventListener('change', remember);
     w.querySelector('.npop-x').addEventListener('click', close);
     w.addEventListener('click', function (e) { if (e.target === w) close(); });
